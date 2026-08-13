@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Danh sách nhân viên')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <h2 class="mb-4">Danh sách nhân viên <span class="text-muted fs-5">(Tổng: <span th:text="${total}">0</span>)</span></h2>
+
+    <div th:if="${#lists.isEmpty(employees)}" class="alert alert-info">
+        Chưa có nhân viên nào trong hệ thống.
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/employees/add}" class="alert-link">Thêm nhân viên đầu tiên</a>
+    </div>
+
+    <table th:if="${!#lists.isEmpty(employees)}" class="table table-striped table-hover bg-white shadow-sm">
+        <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Mã nhân viên</th>
+            <th>Họ và tên</th>
+            <th>Email</th>
+            <th>Phòng ban</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="emp : ${employees}">
+            <td th:text="${emp.id}">1</td>
+            <td th:text="${emp.code}">EMP001</td>
+            <td th:text="${emp.name}">Nguyen Van An</td>
+            <td th:text="${emp.email}">an@example.com</td>
+            <td th:text="${emp.departmentName}">IT</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

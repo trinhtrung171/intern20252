@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: employee-management
+  profiles:
+    active: dev
+
+server:
+  port: 8080
+
+# Module 9: Cấu hình JWT - secret phải là chuỗi Base64 >= 32 bytes (HS256).
+# Trong thực tế production, override bằng biến môi trường APP_JWT_SECRET.
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:RW1wbG95ZWVNYW5hZ2VtZW50Snd0U2VjcmV0S2V5Rm9yTGVhcm5pbmdQcm9qZWN0MjAyNkludGVybmFsRGV2}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:86400000}
+
+# Module 8: Actuator - kiểm tra sức khỏe ứng dụng
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
